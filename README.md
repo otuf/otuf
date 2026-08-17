@@ -4,7 +4,7 @@
 
 # Hi, I'm Abdullah 👋
 
-### Software Engineer · Denver, CO
+### Software Engineer · M.S. CS @ Georgia Tech · Denver, CO
 
 <a href="https://linkedin.com/in/abdullahyassine"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
 <a href="mailto:abdullah.m.yassine@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
@@ -12,7 +12,7 @@
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=16&duration=2400&pause=800&color=38BDF8&center=true&vCenter=true&width=600&height=72&lines=SOFTWARE+ENGINEER;SPRING+2026+CS+GRAD;OPEN+TO+NEW-GRAD+SWE+ROLES+AND+INTERNSHIPS;BACKEND+%2F+INFRA+%2F+A+LITTLE+ML" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=16&duration=2400&pause=800&color=38BDF8&center=true&vCenter=true&width=600&height=72&lines=SOFTWARE+ENGINEER;M.S.+CS+STUDENT+%40+GEORGIA+TECH;OPEN+TO+SWE+INTERNSHIPS;BACKEND+%2F+INFRA+%2F+A+LITTLE+ML" alt="Typing SVG" />
 
 <br/>
 
@@ -24,7 +24,7 @@
 
 ### 🧭 About me
 
-I'm a software engineer who likes building things **end-to-end** — from backend APIs and infrastructure down to mobile frontends and the occasional ML model. Most recently I shipped **ROW-PRO**, a rowing analytics platform built with my capstone team for **7D-Imaging**, using Kotlin, Express.js, and a YOLO pose-estimation pipeline.
+I'm a software engineer and **M.S. Computer Science student at Georgia Tech** who likes building things **end-to-end** — from backend APIs and infrastructure down to mobile frontends and the occasional ML model. Most recently I shipped **ROW-PRO**, a rowing analytics platform built with my capstone team for **7D-Imaging**, using Kotlin, Express.js, and a YOLO pose-estimation pipeline.
 
 🌍 I speak **العربية · Français · English**, and I care a lot about building products for Arabic-speaking markets.
 
@@ -76,6 +76,14 @@ I'm a software engineer who likes building things **end-to-end** — from backen
 ![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+
+---
+
+### 🎓 Education
+
+**Georgia Institute of Technology** — M.S. Computer Science *(in progress)*
+<br/>
+**University of Colorado Boulder** — B.S. Computer Science
 
 ---
 
@@ -146,7 +154,7 @@ Hardened platform reliability, lifting uptime from **96% → 98%** with containe
 
 ### 🌱 What I'm up to now
 
-- 🔍 Job hunting for **new-grad SWE roles** — open to backend, full-stack, or ML-adjacent
+- 🎓 Working through my **M.S. in Computer Science at Georgia Tech**
+- 🔍 Looking for **SWE internships** — open to backend, full-stack, or ML-adjacent
 - 🏘️ Prototyping a **hyperlocal neighborhood app** for the Saudi market (PostGIS, Arabic RTL, Hijri calendar)
-- 🎓 Eyeing **Georgia Tech's OMSCS** down the road
 - ⚽ Off the keyboard, you'll find me playing soccer
