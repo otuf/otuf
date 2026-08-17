@@ -156,5 +156,4 @@ Hardened platform reliability, lifting uptime from **96% → 98%** with containe
 
 - 🎓 Working through my **M.S. in Computer Science at Georgia Tech**
 - 🔍 Looking for **SWE internships** — open to backend, full-stack, or ML-adjacent
-- 🏘️ Prototyping a **hyperlocal neighborhood app** for the Saudi market (PostGIS, Arabic RTL, Hijri calendar)
 - ⚽ Off the keyboard, you'll find me playing soccer
