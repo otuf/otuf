@@ -12,7 +12,7 @@
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=16&duration=2400&pause=800&color=38BDF8&center=true&vCenter=true&width=600&height=72&lines=SOFTWARE+ENGINEER;M.S.+CS+STUDENT+%40+GEORGIA+TECH;OPEN+TO+SWE+INTERNSHIPS;BACKEND+%2F+INFRA+%2F+A+LITTLE+ML" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=16&duration=2400&pause=800&color=38BDF8&center=true&vCenter=true&width=600&height=72&lines=SOFTWARE+ENGINEER;M.S.+CS+STUDENT+%40+GEORGIA+TECH;OPEN+TO+SWE+INTERNSHIPS;BACKEND+%26+ML" alt="Typing SVG" />
 
 <br/>
 
