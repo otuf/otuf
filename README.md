@@ -8,7 +8,7 @@
 
 <a href="https://linkedin.com/in/abdullahyassine"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
 <a href="mailto:abdullah.m.yassine@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
-<a href="https://github.com/abdullah-yassine"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+<a href="https://github.com/otuf"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
 
 <br/>
 
@@ -16,7 +16,7 @@
 
 <br/>
 
-<img src="https://komarev.com/ghpvc/?username=abdullah-yassine&label=Profile%20views&color=0A66C2&style=flat" alt="profile views" />
+<img src="https://komarev.com/ghpvc/?username=otuf&label=Profile%20views&color=0A66C2&style=flat" alt="profile views" />
 
 </div>
 
@@ -39,6 +39,7 @@ I'm a software engineer and **M.S. Computer Science student at Georgia Tech** wh
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white)
 ![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![C](https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black)
@@ -55,7 +56,9 @@ I'm a software engineer and **M.S. Computer Science student at Georgia Tech** wh
 ![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
@@ -63,6 +66,7 @@ I'm a software engineer and **M.S. Computer Science student at Georgia Tech** wh
 **Infra & DevOps**
 
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white)
+![Azure](https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
 ![Kafka](https://img.shields.io/badge/Apache%20Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white)
@@ -93,6 +97,25 @@ I'm a software engineer and **M.S. Computer Science student at Georgia Tech** wh
 <tr>
 <td valign="top" width="30%">
 
+#### Cognizant
+**Healthcare Analyst (Software Engineer)**
+<br/><sub>🗓 Aug 2026 – Present · Englewood, CO</sub>
+
+</td>
+<td valign="top" width="70%">
+
+Build **C#/.NET** backend services for enterprise healthcare software, automate build and deployment workflows on **Azure** across dev, test, and production, and write **T-SQL** against large-scale healthcare datasets.
+
+![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat-square&logoColor=white)
+
+</td>
+</tr>
+<tr>
+<td valign="top" width="30%">
+
 #### 7D-Imaging
 **Software Engineer Intern · Backend Lead**
 <br/><sub>🗓 Oct 2025 – Apr 2026</sub>
@@ -106,45 +129,6 @@ Backend lead on **ROW-PRO**, an Android rowing-analytics app. Built the Kotlin d
 ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="30%">
-
-#### Djezzy
-**Software Engineer Intern**
-<br/><sub>🗓 Jan 2025 – Aug 2025</sub>
-
-</td>
-<td valign="top" width="70%">
-
-Scaled event-driven billing & provisioning pipelines from **5K → 8K TPS** with a Node/NestJS stack, Kafka, and Redis Streams.
-
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white)
-![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="30%">
-
-#### VINCI Energies
-**System Engineer Intern**
-<br/><sub>🗓 May 2024 – Aug 2024</sub>
-
-</td>
-<td valign="top" width="70%">
-
-Hardened platform reliability, lifting uptime from **96% → 98%** with containerized services and Prometheus/Grafana monitoring.
-
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
 
 </td>
 </tr>
