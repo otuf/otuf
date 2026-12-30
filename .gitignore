@@ -1,0 +1,4 @@
+# Fonts that scripts/build_profile.py downloads on first run.
+scripts/.fonts/
+__pycache__/
+.DS_Store
