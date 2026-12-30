@@ -17,6 +17,7 @@ plain-text section in README.md, which are written by hand.
 from __future__ import annotations
 
 import math
+import re
 import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -32,7 +33,9 @@ FONT_CACHE = Path(__file__).resolve().parent / ".fonts"
 # --------------------------------------------------------------------------
 
 NAME = ("ABDULLAH", "YASSINE")
-NAME_ARABIC = "عبدالله ياسين"
+# Fully vocalized. The shadda and dagger alif of "الله" are part of the font's
+# ligature, so they are not typed here. Alifs and long vowels take no mark.
+NAME_ARABIC = "عَبْدُاللهِ يَاسِينُ"
 
 MARQUEE = ["Python", "TypeScript", "Kotlin", "C#", ".NET", "React", "NestJS",
            "PostgreSQL", "Docker", "Azure", "AWS", "PyTorch"]
@@ -615,6 +618,157 @@ def kinetic(panel: Panel, word: str, x: float, y: float, size: float, width: flo
 
 
 # --------------------------------------------------------------------------
+# ARABIC CALLIGRAPHY
+# --------------------------------------------------------------------------
+#
+# The harakat are drawn as pen strokes instead of filled outlines, so each one
+# can be written and unwritten along its path. The strokes follow the center
+# lines of Alexandria's own marks, in font units with y pointing up. Each entry
+# starts where a pen would and is matched to a mark's code point.
+
+HARAKAT = {
+    0x064E: "M281 599H0",  # Fatha
+    0x0650: "M281 -51H0",  # Kasra
+    0x0652: "M110 650A77.5 77.5 0 1 1 110 495A77.5 77.5 0 1 1 110 650",  # Sukun
+    0x064F: ("M238 560Q169 580 169 627Q169 690 231 690Q285 690 285 629"  # Damma
+             "Q285 565 219 531Q178 511 127 511Q75 511 10 531"),
+}
+SHADDA = ("M960 985Q978 943 978 908Q978 826 915 826Q855 826 855 888V953V888"
+          "Q855 826 795 826Q731 826 731 908Q731 943 749 985")
+DAGGER_ALIF = "M855 1214V1029"
+HARAKAT_WEIGHT = 66  # Stroke width of the font's marks, in font units.
+
+
+def split_name(text: str) -> tuple[str, list[tuple], list[tuple], float]:
+    """Separate a vocalized word into letters, dots and marks.
+
+    Args:
+        text: Arabic text with harakat.
+
+    Returns:
+        The letter outlines as one path, the letter dots as (x, y, path), the
+        marks as (x, y, stroke, is_above) and the total width. Everything is in
+        font units. Dots and marks are sorted in reading order, right to left.
+    """
+    font = get_font(ARABIC)
+    strokes = {font.get_nominal_glyph(code): (code, d) for code, d in HARAKAT.items()}
+    letters, dots, marks, cursor = [], [], [], 0.0
+    for gid, dx, dy, advance in shape(text, ARABIC):
+        if gid in strokes:
+            code, d = strokes[gid]
+            marks.append((cursor + dx, dy, d, code != 0x0650))
+            continue
+        for contour in re.findall(r"M[^M]+", outline(gid, ARABIC, 1, cursor)):
+            values = [float(v) for v in re.findall(r"-?[\d.]+", contour)]
+            xs, ys = values[::2], values[1::2]
+            w, h = max(xs) - min(xs), max(ys) - min(ys)
+            if min(ys) > 760:
+                # Only the ligature's own shadda and dagger alif sit this high.
+                # They are redrawn as strokes below.
+                continue
+            if w < 200 and abs(w - h) < 12:
+                dots.append((sum(xs) / len(xs), sum(ys) / len(ys), contour))
+            else:
+                letters.append(contour)
+        if gid == font.get_nominal_glyph(0xFDF2):
+            marks.append((cursor, 0, SHADDA, True))
+            marks.append((cursor - 1, 0, DAGGER_ALIF, True))
+        cursor += advance
+    # Sort by the horizontal center of each stroke.
+    def center(mark: tuple) -> float:
+        """Return the x position of a mark's starting point.
+
+        Args:
+            mark: A mark tuple.
+
+        Returns:
+            The x position in font units.
+        """
+        return mark[0] + float(re.match(r"M(\d+)", mark[2]).group(1))
+
+    marks.sort(key=center, reverse=True)
+    dots.sort(reverse=True)
+    return "".join(letters), dots, marks, cursor
+
+
+def calligraphy(p: Panel, text: str, right: float, baseline: float, size: float,
+                begin: float) -> None:
+    """Draw an Arabic name whose harakat are written and lifted off in a loop.
+
+    A band of light crosses the letters from right to left. As it passes, each
+    letter's dots hop aside and its mark is written stroke by stroke. After a
+    pause the pen runs through every stroke again and takes it away.
+
+    Args:
+        p: The panel to draw on.
+        text: Arabic text with harakat.
+        right: Right edge.
+        baseline: Baseline y position.
+        size: Font size.
+        begin: Seconds before the first stroke.
+
+    Returns:
+        None.
+    """
+    letters, dots, marks, width = split_name(text)
+    scale = size / 1000
+    loop, travel = 9.0, 1.7  # Seconds for one cycle and for one crossing.
+
+    def delay(x: float) -> str:
+        """Return the delay at which the light reaches a position.
+
+        Args:
+            x: Horizontal position in font units.
+
+        Returns:
+            Seconds as a string.
+        """
+        return num(begin + (1 - x / width) * travel, 2)
+
+    # The resting state (no animation) shows every mark, which is what visitors
+    # who prefer reduced motion see. Offsets slightly over 1 hide the end caps.
+    p.css.append(
+        "@keyframes pen{0%{stroke-dashoffset:1.03;animation-timing-function:cubic-bezier(.65,0,.15,1)}"
+        "11%,60%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.7,0,.3,1)}"
+        "69%,100%{stroke-dashoffset:-1.03}}"
+        + "".join(
+            f"@keyframes {name}{{0%{{transform:translateY({-far}px);"
+            f"animation-timing-function:cubic-bezier(.16,1.25,.3,1)}}"
+            f"13%,58%{{transform:none;animation-timing-function:cubic-bezier(.7,0,.6,1)}}"
+            f"69%,100%{{transform:translateY({far}px)}}}}"
+            for name, far in (("above", 150), ("below", -150)))
+        + "@keyframes hop{0%,11%,58%,69%,100%{transform:none;animation-timing-function:"
+          "cubic-bezier(.3,0,.2,1)}4%,62%{transform:translateY(var(--h));"
+          "animation-timing-function:cubic-bezier(.4,0,.2,1)}}"
+        f"@keyframes glow{{0%,58%{{transform:none;animation-timing-function:cubic-bezier(.4,0,.6,1)}}"
+        f"26%,84%,100%{{transform:translateX({num(-width - 1600, 0)}px)}}"
+        f"26.01%,57.99%{{transform:translateX({num(-width - 1600, 0)}px);animation-timing-function:step-end}}}}"
+        f".h{{fill:none;stroke:{HOT};stroke-width:{HARAKAT_WEIGHT};stroke-dasharray:1.03 2}}"
+        f".ab{{animation:pen {num(loop)}s infinite both,above {num(loop)}s infinite both}}"
+        f".be{{animation:pen {num(loop)}s infinite both,below {num(loop)}s infinite both}}"
+        f".d{{animation:hop {num(loop)}s infinite both}}"
+        f".gl{{animation:glow {num(loop)}s {num(begin - .35, 2)}s infinite both}}")
+    p.defs.append(f'<clipPath id="ar"><path d="{letters}"/></clipPath>'
+                  f'<linearGradient id="gg"><stop stop-color="{HOT}" stop-opacity="0"/>'
+                  f'<stop offset=".5" stop-color="{HOT}"/>'
+                  f'<stop offset="1" stop-color="{HOT}" stop-opacity="0"/></linearGradient>')
+    p.add(f'<g transform="translate({num(right - width * scale)} {num(baseline)}) '
+          f'scale({num(scale, 5)} -{num(scale, 5)})"><path d="{letters}" fill="{PAPER}"/>'
+          f'<g clip-path="url(#ar)"><rect class="gl" x="{num(width, 0)}" y="-400" width="1600" '
+          f'height="1400" fill="url(#gg)"/></g>')
+    for x, y, contour in dots:
+        p.add(f'<path class="d" style="--h:{70 if y > 200 else -70}px;animation-delay:{delay(x)}s" '
+              f'd="{contour}" fill="{PAPER}"/>')
+    for x, y, stroke, above in marks:
+        start = x + float(re.match(r"M(\d+)", stroke).group(1))
+        # The dagger alif is written right after the shadda it stands on.
+        wait = num(float(delay(start)) + (.22 if stroke == DAGGER_ALIF else 0), 2)
+        p.add(f'<g transform="translate({num(x, 0)} {num(y, 0)})"><path class="h {"ab" if above else "be"}" '
+              f'style="animation-delay:{wait}s" pathLength="1" d="{stroke}"/></g>')
+    p.add("</g>")
+
+
+# --------------------------------------------------------------------------
 # SECTIONS
 # --------------------------------------------------------------------------
 
@@ -687,16 +841,21 @@ def build_hero(width: int) -> None:
 
     p.add('<g class="f">')
     if big:
-        base = y + 62
-        p.text("Software engineer", m, base, 24, STRONG, PAPER)
-        p.text("Backend, full-stack and ML", m, base + 29, 17, TEXT, MUTED_ON_INK)
-        p.text("M.S. Computer Science", 292, base, 24, STRONG, PAPER)
-        p.text("Georgia Tech, in progress", 292, base + 29, 17, TEXT, MUTED_ON_INK)
-        p.text(NAME_ARABIC, width - m, base + 14, 33, ARABIC, PAPER, "end")
-        height = base + 63
+        ar_width = 476
+        ar_size = ar_width / measure(NAME_ARABIC, 1, ARABIC)
+        baseline = y + 42 + ar_size * 1.21
+        calligraphy(p, NAME_ARABIC, width - m, baseline, ar_size, 1.6)
+        low = baseline + ar_size * 0.29
+        p.text("Software engineer", m, low - 101, 24, STRONG, PAPER)
+        p.text("Backend, full-stack and ML", m, low - 73, 17, TEXT, MUTED_ON_INK)
+        p.text("M.S. Computer Science", m, low - 28, 24, STRONG, PAPER)
+        p.text("Georgia Tech, in progress", m, low, 17, TEXT, MUTED_ON_INK)
+        height = low + 36
     else:
-        base = y + 50
-        p.text(NAME_ARABIC, width - m, base + 30, 28, ARABIC, PAPER, "end")
+        ar_size = p.inner / measure(NAME_ARABIC, 1, ARABIC)
+        baseline = y + 24 + ar_size * 1.21
+        calligraphy(p, NAME_ARABIC, width - m, baseline, ar_size, 1.6)
+        base = baseline + ar_size * 0.29 + 46
         p.text("Software engineer", m, base, 19, STRONG, PAPER)
         p.text("Backend, full-stack, ML", m, base + 23, 15, TEXT, MUTED_ON_INK)
         p.text("M.S. Computer Science", m, base + 62, 19, STRONG, PAPER)
